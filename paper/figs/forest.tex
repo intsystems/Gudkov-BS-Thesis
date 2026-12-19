@@ -1,0 +1,59 @@
+% Лес из трёх деревьев, 3 канала и 2 класса.
+\begin{tikzpicture}[x=1mm,y=1mm,text=Ink,line cap=round,line join=round,
+  font=\small,every node/.style={inner sep=.4mm},
+  farr/.style={Slate!85,-{Stealth[length=1.95mm,width=1.45mm]},line width=.68pt},
+  fhead/.style={text=Ink,font=\small\bfseries,inner sep=.25mm}]
+  \path[use as bounding box] (0,0) rectangle (159,57);
+  \node[fhead] at (12.7,54) {Окно $X$};
+  \node[fhead] at (57,54) {Маска и бутстреп};
+  \node[fhead] at (100,54) {$f_k(R)$};
+  \node[fhead] at (133,54) {$F(R)$};
+  \node[fhead] at (155,54) {$\widehat y$};
+  \draw[Line,line width=.55pt] (0,50.5)--(26,50.5)
+    (35,50.5)--(79,50.5) (85,50.5)--(115,50.5) (120,50.5)--(146,50.5) (151,50.5)--(159,50.5);
+  % Три канала одного тестового окна.
+  \filldraw[Line,fill=Line!11,rounded corners=1.6mm,line width=.55pt] (0,13) rectangle (26,36);
+  \foreach \i/\y in {1/31.4,2/24.5,3/17.6}{
+    \node[font=\footnotesize,text=Slate] at (3.4,\y) {$x_{\i}$};
+    \draw[Line,line width=.36pt] (7,\y)--(24.5,\y);
+    \draw[Teal,line width=.82pt] plot[domain=0:17,samples=70,smooth,variable=\t]
+      ({7+\t},{\y+1.24*sin(51*\t+95*\i)+.62*cos(101*\t-65*\i)+.47*sin(24*\t+110*\i)});}
+  % Каждая маска берёт строки и столбцы с индексами i и j.
+  \foreach \k/\y/\i/\j/\boot in {1/41/1/2/{2,1,0},2/24.5/1/3/{1,0,2},3/8/2/3/{1,1,1}}{
+    \draw[farr] (28,24.5) .. controls (32,24.5) and (31.7,\y) .. (36.2,\y);
+    \begin{scope}[shift={(38,\y)},x=3.85mm,y=-3.85mm]
+      \fill[Line!47] (0,-1.5) rectangle (3,1.5);
+      \foreach \row in {\i,\j}{
+        \foreach \column in {\i,\j}{
+          \fill[Slate!95] (\column-1,\row-2.5) rectangle ++(1,1);}}
+      \draw[white,line width=.72pt] (1,-1.5)--(1,1.5) (2,-1.5)--(2,1.5)
+        (0,-.5)--(3,-.5) (0,.5)--(3,.5);
+      \draw[Slate!42,line width=.35pt] (0,-1.5) rectangle (3,1.5);
+    \end{scope}
+    \node[anchor=west] at (52,\y+2.9) {$S_{\k}=\{\i,\j\}$};
+    \node[anchor=west,text=Slate] at (52,\y-2.9) {$\beta_{\k}=(\boot)$};
+    \draw[farr] (77.4,\y)--(84,\y);
+    \draw[farr] (115.3,\y) .. controls (119,\y) and (118.7,{24.5+.16*(\y-24.5)}) .. (122,{24.5+.16*(\y-24.5)});}
+  \draw[Slate!85,line width=.68pt] (26,24.5)--(28,24.5);
+  \fill[Slate] (28,24.5) circle[radius=.65mm];
+  % Вероятности двух классов закодированы длиной отрезков.
+  \foreach \x/\y/\w/\a/\b in {100/41/27/68/32,100/24.5/27/57/43,100/8/27/34/66,134/24.5/21/53/47}{
+    \begin{scope}[shift={(\x,\y)}]
+      \begin{scope}
+        \clip[rounded corners=.8mm] (-.5*\w,-3.3) rectangle (.5*\w,3.3);
+        \fill[Teal!93] (-.5*\w,-3.3) rectangle ({\w*(\a/100-.5)},3.3);
+        \fill[Sand] ({\w*(\a/100-.5)},-3.3) rectangle (.5*\w,3.3);
+      \end{scope}
+      \draw[Gold!28!Slate,line width=.32pt,rounded corners=.8mm]
+        (-.5*\w,-3.3) rectangle (.5*\w,3.3);
+      \node[text=white,font=\footnotesize] at ({-\w*\b/200},0) {$0{,}\a$};
+      \node[text=Ink,font=\footnotesize] at ({\w*\a/200},0) {$0{,}\b$};
+    \end{scope}}
+  \draw[farr] (146,24.5)--(150,24.5);
+  \fill[Teal!93] (155,24.5) circle[radius=4.0mm];
+  \node[text=white,font=\bfseries] at (155,24.5) {1};
+  \foreach \k/\y/\c in {1/9.9/Teal!93,2/4.2/Sand}{
+    \filldraw[fill=\c,draw=Slate!60,line width=.3pt,rounded corners=.4mm]
+      (127,\y-1.25) rectangle (132,\y+1.25);
+    \node[anchor=west,font=\footnotesize] at (133,\y) {Класс \k};}
+\end{tikzpicture}%

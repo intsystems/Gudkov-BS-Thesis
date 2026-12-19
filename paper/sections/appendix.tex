@@ -1,0 +1,183 @@
+\clearpage
+\appendix
+
+\begingroup
+\setlength{\abovedisplayshortskip}{1.5pt}\setlength{\belowdisplayshortskip}{2pt}
+\setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}
+\section{Доказательства}\label{app:proofs}
+\subsection{Геометрия дерева}
+\noindent\lead{Доказательство утверждения~\ref{prop:compression}}
+\textup{(а)} Из $E_S^\top ME_S=M_S$ и $R=M^{1/2}CM^{1/2}$ получаем
+\[
+ Q_SQ_S^\top=M_S^{-1/2}M_SM_S^{-1/2}=I_m,\qquad
+ Q_SCQ_S^\top=M_S^{-1/2}E_S^\top RE_SM_S^{-1/2}.
+\]
+Если $M$ диагональна, то $E_S^\top M^{1/2}=M_S^{1/2}E_S^\top$. Поэтому $Q_S=E_S^\top$ и $Q_SCQ_S^\top=C_S$.
+
+\textup{(б)} Возьмём в~\eqref{eq:comp} $M=R'$. Дополним строки $Q_S$ до ортогональной матрицы. Тогда $Q_SCQ_S^\top$ есть главная подматрица матрицы, ортогонально подобной $C$. По теореме о чередовании~\cite[теорема~2]{lim2019geometric} для собственных значений $\lambda_i$ матрицы $C$ и $\mu_i$ её сжатия, упорядоченных по убыванию, имеем
+\[
+ \lambda_i\ge\mu_i\ge\lambda_{i+h-m},\qquad 1\le i\le m .
+\]
+Пусть $j$ значений $\mu_i$ не меньше единицы. Функция $\log^2 t$ возрастает при $t\ge1$ и убывает при $0<t\le1$. Следовательно,
+\[
+ \delta_{\Riem}^2(R_S,R'_S)
+ =\sum_{i=1}^{m}\log^2\mu_i
+ \le \sum_{i=1}^{j}\log^2\lambda_i
+    +\sum_{i=j+1}^{m}\log^2\lambda_{i+h-m}
+ \le\sum_{i=1}^{h}\log^2\lambda_i
+ =\delta_{\Riem}^2(R,R').
+\]
+В двух суммах индексы $\lambda$ не повторяются. Подстановка $R'=M$ в~\eqref{eq:contr} даёт оценку норм признаков по~\eqref{eq:tree-features} и~\eqref{eq:distance}.\nobreak\hfill$\square$
+
+% Explicit Bounds, лемма 5 и теорема 2, пункты (b), (d).
+\noindent\lead{Искажение расстояний}
+После отбеливания в опоре $M_S$ представим гладкую кривую как $e^{Z(t)}$. При фиксированном $t$ выберем ортонормированный собственный базис матрицы $Z(t)$. Обозначим её собственные значения через $\lambda_k$. В этом базисе положим $V=\dot Z(t)$ и $a_{kl}=\frac{\lambda_k-\lambda_l}{2}$. Дифференцируя экспоненту, получаем
+\[
+ \left(e^{-Z/2}\frac{d e^Z}{dt}e^{-Z/2}\right)_{kl}
+ =\int_{-\frac{1}{2}}^{\frac{1}{2}}\big(e^{sZ}Ve^{-sZ}\big)_{kl}\,ds
+ =\frac{\sinh a_{kl}}{a_{kl}} V_{kl}.
+\]
+Множитель растёт с $|a_{kl}|$ и при $a_{kl}=0$ по непрерывности равен единице. Значит, длина кривой не меньше длины её логарифмического образа. Для верхней оценки соединим логарифмы концов отрезком $Z(t)$. На нём $\|Z(t)\|_F\le\rho$, откуда $|a_{kl}|\le\frac{\rho}{\sqrt2}$. Длина кривой $e^{Z(t)}$ не превосходит длины отрезка, умноженной на $\frac{\sqrt2}{\rho}\sinh\!\left(\frac{\rho}{\sqrt2}\right)$, и ограничивает геодезическое расстояние сверху.\nobreak\hfill$\square$
+
+\subsection{Геодезическая на выбранной маске}
+\noindent\lead{Доказательство теоремы~\ref{thm:masks}}
+Опустим индекс $S$ у матриц и векторов на маске. Если первые $d$ мощностей равны нулю, то $R=H$. Отбелим семейство в этой точке и положим
+\[
+ Y=H^{-1/2}RH^{-1/2},\qquad
+ \bm v_j=H^{-1/2}\bm a_j,\qquad
+ \bm h_j=H^{-1/2}\bm b_j,\qquad t_j=\sqrt{p_j}.
+\]
+По~\eqref{eq:powers} и~\eqref{eq:link}
+\[
+ Y=I+\sum_{j=1}^d t_j(\bm v_j\bm h_j^\top+\bm h_j\bm v_j^\top)
+ +\sum_{i,j=1}^d t_i t_j\,\Omega_{ij}\bm v_i\bm v_j^\top .
+\]
+Если всё семейство лежит на геодезической, то $Y=\exp(zU)$ с одной и той же симметричной матрицей $U$ по~\eqref{eq:geopath}. В собственном базисе $U$ все матрицы $Y$ диагональны. Варьируя только $t_j$, получаем диагональность обоих коэффициентов при $t_j$ и $t_j^2$, так как $\Omega_{jj}=1$. При $\bm v_j\ne0$ матрица $\bm v_j\bm v_j^\top$ имеет только один ненулевой диагональный элемент. Следовательно, $\bm v_j$ лежит на координатной оси. Из диагональности линейного коэффициента следует, что $\bm h_j$ лежит на той же оси.
+
+Для такого $j$ при изменении только $t_j$ ровно один диагональный элемент $Y$ непостоянен. Поэтому у $U$ ровно одно ненулевое собственное значение. Для каждого $j$ с $\bm v_j\ne0$ меняется один и тот же элемент. Возвращаясь к исходным координатам, получаем~\eqref{eq:collinear}.
+
+Обратно, при~\eqref{eq:collinear} все ненулевые $\bm v_j$ и соответствующие им $\bm h_j$ кратны одному единичному вектору $\bm u$. Тогда для некоторой скалярной функции $g$
+\[
+ Y=I+g(\bm p)\bm u\bm u^\top
+   =\exp\!\big(\log(1+g(\bm p))\,\bm u\bm u^\top\big).
+\]
+Здесь $1+g(\bm p)>0$ вследствие положительной определённости $Y$. Формула~\eqref{eq:geopath} завершает доказательство.\nobreak\hfill$\square$
+
+\subsection{Асимптотика касательных признаков}\label{proof:strong}
+\noindent\lead{Доказательство теоремы~\ref{thm:strong}}
+Положим $U=M_S^{-1/2}E_S^\top A$, $P=P_S$, $P^\perp=I_m-P$, $V=V_S$ и $B=B_S(\bm p)$. По~\eqref{eq:powers} и~\eqref{eq:blocks}
+\[
+ B=UD(\bm p)\Omega D(\bm p)U^\top
+ \succeq p_{\min}\lambda_{\min}(\Omega)UU^\top
+ \succeq c_S p_{\min}P ,
+\]
+где $c_S>0$~--- произведение $\lambda_{\min}(\Omega)$ и наименьшего положительного собственного значения $UU^\top$. Поскольку $\im B=\im U$, матрица $B$ положительно определена на образе $P$ и равна нулю на его ортогональном дополнении. На этом дополнении положительно определено сжатие $V$. Поэтому
+\[
+ X=B+V\succ0,\qquad Y=B+P^\perp VP^\perp\succ0 .
+\]
+По~\eqref{eq:tree-features} и~\eqref{eq:profile} имеем $\log X=\Lambda^{(S)}(R(\bm p))$ и $\log Y=\widetilde{\Lambda}^{(S)}(\bm p)$. Для $F=X-Y$ выполнено $P^\perp F P^\perp=0$. Положим $R_A(t)=(A+tI)^{-1}$. Из интегрального представления логарифма по спектральному разложению следует
+\[
+ \log X-\log Y=\int_0^\infty R_X(t) F R_Y(t)\,dt .
+\]
+При $p_{\min}\ge2$ в операторной норме с константой $b$, зависящей лишь от фиксированных матриц, имеем
+\[
+ \|R_X(t)\|_{\rm op}+\|R_Y(t)\|_{\rm op}\le\frac{b}{1+t},
+ \qquad
+ \|R_Y(t)P\|_{\rm op}\le\frac{b}{p_{\min}+t}.
+\]
+Подставим $R_X=(I-R_XF)R_Y$ и $F=PF+P^\perp FP$. Поскольку $R_Y$ коммутирует с $P$, в каждом слагаемом произведения $R_Y F R_Y$ хотя бы один множитель допускает вторую оценку. Матрица $F$ постоянна, откуда
+\[
+ \|\log X-\log Y\|_F
+ \le b'\int_0^\infty\frac{dt}{(1+t)(p_{\min}+t)}
+ = b'\frac{\log p_{\min}}{p_{\min}-1}.
+\]
+Здесь учтено неравенство $\|Z\|_F\le\sqrt m\,\|Z\|_{\rm op}$. Константа $b'$ не зависит от $\bm p$, что даёт равномерную оценку~\eqref{eq:strong}.\nobreak\hfill$\square$
+
+\medskip\noindent\lead{Доказательство следствия~\ref{cor:cylinder}}
+Для $\lambda>0$ из~\eqref{eq:powers} следует $B_S(\lambda\bm p)=\lambda B_S(\bm p)$. В разложении $\RR^m=\im P_S\oplus\im P_S^\perp$ матрица под логарифмом в~\eqref{eq:profile} блочно-диагональна. Умножение первого блока на $\lambda$ прибавляет к его логарифму $(\log\lambda)I$, второй блок сохраняется. Получаем~\eqref{eq:shift}. При $\lambda=e^t$ отображение $\bm p\mapsto e^t\bm p$ взаимно однозначно переводит $\RR_{++}^q$ в себя. Следовательно, $\mathcal A_S+tP_S=\mathcal A_S$ для всех $t\in\RR$, причём $P_S\ne0$. По теореме~\ref{thm:strong}
+\[
+ 0\le\dist_F\!\big(\Lambda^{(S)}(R(\bm p)),\mathcal A_S\big)
+ \le\big\|\Lambda^{(S)}(R(\bm p))-\widetilde{\Lambda}^{(S)}(\bm p)\big\|_F
+ \xrightarrow[p_{\min}\to+\infty]{}0 .
+\]
+Длина сдвига в~\eqref{eq:shift} определяется равенством $\|P_S\|_F^2=\tr P_S=\rank(E_S^\top A)$.\nobreak\hfill$\square$
+
+\medskip\noindent\lead{Усиление одного источника при фиксированном фоне}
+В~\eqref{eq:correlated} положим $\bm v=M_S^{-1/2}\bm a_S\ne0$, $\bm h=M_S^{-1/2}\bm b_S$, $V=M_S^{-1/2}(H_\perp)_SM_S^{-1/2}$. Введём $\bm u(t)=\bm v+t\bm h$ и проектор $P(t)$ на прямую $\RR\bm u(t)$. При $t=p^{-1/2}$ отбеленная ковариация равна $V+p\bm u(t)\bm u(t)^\top$. Вблизи нуля норма $\bm u(t)$ отделена от нуля. Поэтому полученная выше оценка остатка применима равномерно по $t$ и даёт
+\[
+ \Lambda^{(S)}(R(p))=(\log p)P(t)+
+ \log\!\big(\bm u(t)\bm u(t)^\top+(I-P(t))V(I-P(t))\big)
+ +O\!\left(\frac{\log p}{p}\right).
+\]
+Второй член отличается от своего значения при $t=0$ на $O(t)$ по гладкости логарифма. Для $\bm h_\perp=(I-P(0))\bm h$ имеем
+\[
+ P'(0)=\frac{\bm v\bm h_\perp^\top+\bm h_\perp\bm v^\top}{\|\bm v\|^2}.
+\]
+Подстановка $P(t)=P(0)+tP'(0)+O(t^2)$ даёт прямую с направлением $P(0)$ и поправку $\frac{\log p}{\sqrt p}P'(0)$, ортогональную ему. На выбранной маске эта поправка исчезает тогда и только тогда, когда $\bm h_\perp=0$, то есть $\bm b_S$ пропорционален $\bm a_S$.
+
+\newpage
+\noindent\lead{Доказательство следствия~\ref{cor:line}}
+Зафиксируем $S$ и опустим индекс маски у $U_j$, $\bm v_j$, $P$ и $V$. Обозначим $L(\bm p)=\widetilde{\Lambda}^{(S)}(\bm p)$. Если $P=0$, то $\Lambda^{(S)}(R(\bm p))=L(\bm p)=\log V$. В этом случае $U_0=\log V$, а остальные коэффициенты и расстояние в~\eqref{eq:logdist} равны нулю. Пусть $P\ne0$ и выполнено~\eqref{eq:loglinear}. Для произвольного фиксированного $\bm p\in\RR_{++}^q$ применим~\eqref{eq:strong},~\eqref{eq:shift} и~\eqref{eq:loglinear} к $\lambda\bm p$ при $\lambda\to\infty$
+\[
+ L(\bm p)+(\log\lambda)P
+ =U_0+\sum_{j=1}^q(\log p_j)U_j+(\log\lambda)\sum_{j=1}^q U_j+o(1).
+\]
+Сравнивая коэффициенты при $\log\lambda$, а затем постоянные члены, получаем
+\[
+ \sum_j U_j=P,\qquad U_0=L(\ones),\qquad L(\bm p)=U_0+\sum_j(\log p_j)U_j .
+\]
+Если $\bm v_j=0$, матрица $L(\bm p)$ не зависит от $p_j$, откуда $U_j=0$. При $\bm v_j\ne0$ положим $p_j=e^t$, $p_i=1$ для $i\ne j$. Тогда по~\eqref{eq:profile}
+\[
+ X(t)=\exp\!\big(L(\ones)+tU_j\big)
+ =e^t\bm v_j\bm v_j^\top+O(e^{t/2}),\qquad t\to\infty .
+\]
+Максимальное собственное значение асимптотически равно $e^t\|\bm v_j\|^2$, а его спектральный проектор сходится к $\Pi_j=\frac{\bm v_j\bm v_j^\top}{\|\bm v_j\|^2}$. На $\bm v_j^\perp$ квадратичная форма $X(t)$ не зависит от $t$. По теореме о чередовании остальные собственные значения ограничены сверху. Нижняя граница положительна и равномерна по $t\ge0$ в силу $\Omega\succ0$ и $V\succ0$. Значит,
+\[
+ U_j=\lim_{t\to\infty}\frac{\log X(t)}{t}=\Pi_j.
+\]
+Для нулевых карт положим $\Pi_j=0$. Для каждой $\bm v_i\ne0$ из $\sum_j\Pi_j=P$ следует $\sum_{j\ne i}\|\Pi_j\bm v_i\|^2=\bm v_i^\top(P-\Pi_i)\bm v_i=0$. Значит, ненулевые карты попарно ортогональны.
+
+Матрица $L(\ones)+t\Pi_j$ коммутирует со своей экспонентой $X(t)$. Подставим $e^{-t}X(t)=\bm v_j\bm v_j^\top+O(e^{-t/2})$ в равенство произведений. Члены порядка $t$ совпадают, а $te^{-t/2}\to0$. В пределе получаем $L(\ones)\Pi_j=\Pi_jL(\ones)$. Поэтому с $\Pi_j$ коммутирует и $\exp\!\big(L(\ones)\big)$. При $i\ne j$ и ненулевых картах
+\[
+ 0=\bm v_i^\top\exp\!\big(L(\ones)\big)\bm v_j
+   =\Omega_{ij}\|\bm v_i\|^2\|\bm v_j\|^2 .
+\]
+Тем самым доказана необходимость обоих условий~\eqref{eq:ortho}.
+
+Обратно, пусть выполнено~\eqref{eq:ortho}. Тогда $B_S(\bm p)=\sum_j p_j\bm v_j\bm v_j^\top$. На каждой ненулевой карте $\bm v_j$ эта матрица действует умножением на $p_j\|\bm v_j\|_2^2$. На образе $P^\perp$ блок шума постоянен. По~\eqref{eq:profile}
+\[
+ L(\bm p)=L(\ones)+\sum_{j=1}^q(\log p_j)\Pi_j .
+\]
+Отсюда по теореме~\ref{thm:strong} следует~\eqref{eq:loglinear} с $U_j=\Pi_j$ при $j\ge1$. Ненулевые проекторы попарно ортогональны и имеют единичную норму Фробениуса. Поэтому
+\[
+ \|L(\bm p)-L(\bm p')\|_F^2
+ =\sum_{j:\,\bm v_j\ne0}\log^2\!\frac{p_j}{p'_j}.
+\]
+По неравенству треугольника расстояние в~\eqref{eq:logdist} отличается от $\|L(\bm p)-L(\bm p')\|_F$ не более чем на сумму норм двух остатков в~\eqref{eq:strong}. Эта сумма стремится к нулю.\nobreak\hfill$\square$
+
+\subsection{Устойчивость вероятностей классов}
+\noindent\lead{Доказательство теоремы~\ref{thm:damage}}
+Разделим деревья на две группы~\cite[прил.~A.1.1]{xue2023}. Если $S_k\cap\dam=\varnothing$, то $S_k\subseteq\ok$ и из $R_{\ok}=R'_{\ok}$ следует $R_{S_k}=R'_{S_k}$. Поэтому $f_k(R)=f_k(R')$. Зафиксируем произвольный класс $c\in\{1,\ldots,L\}$. Для остальных деревьев $\bigl|[f_k(R')]_c-[f_k(R)]_c\bigr|\le1$, поскольку обе вероятности лежат в $[0,1]$. Из~\eqref{eq:forest} следует
+\[
+ |F_c(R')-F_c(R)|
+ \le \sum_{k:S_k\cap\dam\ne\varnothing}w_k
+ \bigl|[f_k(R')]_c-[f_k(R)]_c\bigr|
+ \le q_{\dam}.\qquad\square
+\]
+
+\subsection{Вычисление признаков при большой мощности}\label{sec:numeric}
+
+Для расчёта~\eqref{eq:injection} на активной маске направим первую ось вдоль $\bm v_S=M_S^{-1/2}\bm a_S$. Положим $Y(p)=M_S^{-1/2}R_S(p)M_S^{-1/2}$. У матрицы $Y(p)$ изменяются первая строка и первый столбец, блок $C$ постоянен. Обозначим $g(p)=d(p)-r(p)^\top C^{-1}r(p)$. Тогда
+\[
+ Y(p)=\begin{pmatrix}d(p)&r(p)^\top\\r(p)&C\end{pmatrix},\qquad
+ Y(p)^{-1}=\begin{pmatrix}0&0\\0&C^{-1}\end{pmatrix}
+ +\frac{uu^\top}{g(p)},\qquad u=\binom{1}{-C^{-1}r(p)} .
+\]
+Пусть $\nu_1\le\ldots\le\nu_m$~--- собственные значения $Y(p)^{-1}$. В том же базисе у $\log Y(p)$ собственные значения $-\log\nu_j$. Первое восстановим по определителю
+\[
+ -\log\nu_1=\log\det C+\log g(p)+\sum_{j=2}^m\log\nu_j .
+\]
+
+\endgroup
+\clearpage

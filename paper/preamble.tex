@@ -1,0 +1,41 @@
+% Единые шрифты и палитра статьи и рисунков.
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,bm}
+\usepackage{graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,backgrounds,decorations.pathreplacing,patterns}
+\definecolor{Ink}{HTML}{182F40}
+\definecolor{Teal}{HTML}{006773}
+\definecolor{Rust}{HTML}{B44222}
+\definecolor{Violet}{HTML}{594B91}
+\definecolor{Gold}{HTML}{B47626}
+\definecolor{Slate}{HTML}{506979}
+\definecolor{Line}{HTML}{D4DFE4}
+\definecolor{Sand}{HTML}{FFF0D7}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{a4wide,multicol,booktabs,multirow,tabularx,array,mathtools}
+\usepackage[labelfont=bf,labelsep=period]{caption}
+\usepackage{hyperref}
+
+\renewenvironment{abstract}{%
+    \small
+    \vspace{1ex}%
+    \begin{quotation}\noindent
+}{%
+    \end{quotation}%
+}
+\hypersetup{
+    unicode=true,colorlinks=true,
+    linkcolor=black,citecolor=blue,urlcolor=blue,
+    pdftitle={Римановы ансамблевые методы декодирования временных рядов},
+    pdfauthor={Денис Гудков, Даниил Дорин}
+}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\floatpagefraction}{.79}
+\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+\newtheorem{theorem}{Теорема}
+\newtheorem{proposition}{Утверждение}
+\newtheorem{corollary}{Следствие}
+\theoremstyle{definition}
+\newtheorem*{definition}{Определение}

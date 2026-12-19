@@ -1,0 +1,23 @@
+% Схема масок из рис. 2 статьи, без примера численных прогнозов.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\normalsize,text=Ink,
+  every node/.style={inner sep=.3mm},act/.style={Slate!85,-{Stealth[length=1.95mm,width=1.45mm]},line width=.68pt}]
+  \path[use as bounding box] (0,-1) rectangle (78.2,31);
+  \filldraw[Line!80!Slate,fill=Line!9,line width=.55pt,rounded corners=1.2mm]
+       (.5,8) rectangle (14.5,23);
+  \foreach \i/\y in {1/20,2/15.5,3/11}{
+   \draw[Teal,line width=.68pt] plot[domain=0:11,samples=42,smooth,variable=\t]
+      ({2+\t},{\y+.8*sin(80*\t+95*\i)+.38*cos(115*\t-65*\i)+.3*sin(24*\t+110*\i)});}
+  \node at (7.5,5) {$X$};
+  \foreach \k/\y/\i/\j/\col in {1/26/1/2/Teal,2/15.5/1/3/Rust,3/5/2/3/Violet}{
+    \draw[act] (16,15.5) .. controls (19.15,15.5) and (18.95,\y) .. (22.5,\y);
+    \node[inner sep=0pt] at (28,\y) {\minimask{\col}{\i}{\j}};
+    \draw[act] (33.4,\y)--(39.2,\y);
+    \node[text=\col] at (43,\y) {$f_{\k}$};
+    \draw[act] (46.8,\y) .. controls (50.5,\y) and (50.2,{15.5+.16*(\y-15.5)})
+      .. (53.5,{15.5+.16*(\y-15.5)});}
+  \draw[Slate!85,line width=.68pt] (14.5,15.5)--(16,15.5);
+  \fill[Slate] (16,15.5) circle[radius=.60mm];
+  \node at (60.2,15.5) {$F(R)$};
+  \draw[act] (66.7,15.5)--(71.1,15.5);
+  \node at (74.7,15.5) {$\widehat y$};
+\end{tikzpicture}%

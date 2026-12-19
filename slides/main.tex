@@ -1,192 +1,360 @@
-\documentclass[10pt,pdf,hyperref={unicode}]{beamer}
-
-\mode<presentation>
-{
-\usetheme{boxes}
-\beamertemplatenavigationsymbolsempty
-
-\setbeamertemplate{footline}[page number]
-\setbeamersize{text margin left=0.5em, text margin right=0.5em}
-}
-
+% Основа оформления — Surname2021PresentationSample_ru.tex.
+% Формат 16:9 и размер полей взяты из авторского наброска.
+\documentclass[aspectratio=169,11pt,hyperref={unicode}]{beamer}
+\usepackage{cmap}
+\usepackage[T2A]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[english, russian]{babel}
-\usepackage{bm}
-\usepackage{multirow}
-\usepackage{ragged2e}
-\usepackage{indentfirst}
-\usepackage{multicol}
-\usepackage{subfig}
-\usepackage{amsmath,amssymb}
-\usepackage{enumerate}
-\usepackage{mathtools}
-\usepackage{comment}
-\usepackage{multicol}
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,amssymb,amsfonts,bm,booktabs,array,graphicx,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,patterns,positioning}
+\usecolortheme{beaver}
+\usefonttheme[onlymath]{serif}
+\beamertemplatenavigationsymbolsempty
+\setbeamertemplate{blocks}[rounded=true,shadow=true]
+\setbeamertemplate{footline}[frame number]
+\setbeamersize{text margin left=.72cm,text margin right=.72cm}
+\setbeamerfont{frametitle}{size=\Large}
+\setbeamerfont{author}{size=\large}
+\setbeamerfont{institute}{size=\footnotesize}
+\setbeamerfont{date}{size=\normalsize}
+\setbeamerfont{title}{size=\Large}
+\input{newcommands}
 
-\usepackage[all]{xy}
-
-\usepackage{tikz}
-\usetikzlibrary{positioning,arrows}
-
-\tikzstyle{name} = [parameters]
-\definecolor{name}{rgb}{0.5,0.5,0.5}
-
-\usepackage{caption}
-\captionsetup{skip=0pt,belowskip=0pt}
-
-\newtheorem{rustheorem}{Теорема}
-\newtheorem{russtatement}{Утверждение}
-\newtheorem{rusdefinition}{Определение}
-
-% colors
-\definecolor{darkgreen}{rgb}{0.0, 0.2, 0.13}
-\definecolor{darkcyan}{rgb}{0.0, 0.55, 0.55}
-
-\AtBeginEnvironment{figure}{\setcounter{subfigure}{0}}
-
-\captionsetup[subfloat]{labelformat=empty}
-
-%----------------------------------------------------------------------------------------------------------
-
-\title[Пример слайдов по работе]{Пример слайдов по работе \\ курса}
-\author{И.\,О.\,Фамилия}
-
-\institute[]{Московский физико-технический институт}
-\date[2022]{\small 10\;февраля\;2022\,г.}
-
-%---------------------------------------------------------------------------------------------------------
+\title{Римановы ансамблевые методы\\декодирования временных рядов}
+\author{Гудков Денис Андреевич}
+\newcommand{\consultant}{Д.\,Д.~Дорин}
+\newcommand{\supervisor}{к.ф.-м.н. А.~В.~Грабовой}
+\institute[ФПМИ МФТИ]{Кафедра интеллектуальных систем ФПМИ МФТИ\\
+Специализация: Интеллектуальный анализ данных\\
+Направление: 03.03.01~Прикладные математика и физика}
+\date{2026}
+\hypersetup{pdftitle={Римановы ансамблевые методы декодирования временных рядов},pdfauthor={Гудков Денис Андреевич},pdfsubject={Касательные признаки и устойчивость прогноза при выборе каналов},pdfdisplaydoctitle=true}
 \begin{document}
-
-\begin{frame}
-\titlepage
+% 1. Название и автор доклада
+\begin{frame}[plain]
+\thispagestyle{empty}
+\centering
+\vfill
+\begin{beamercolorbox}[center,sep=2.6mm]{title}
+  \usebeamerfont{title}\inserttitle
+\end{beamercolorbox}
+\vspace{5.7mm}
+{\usebeamerfont{author}\insertauthor\par}
+\vspace{.9mm}
+{\normalsize Консультант: \consultant\par
+ Научный руководитель: \supervisor\par}
+\vspace{5.5mm}
+{\usebeamerfont{institute}\insertinstitute\par}
+\vspace{5mm}
+{\usebeamerfont{date}\insertdate\par}
+\vfill
 \end{frame}
 
-%----------------------------------------------------------------------------------------------------------
-\section{Слайд об исследованиях}
-\begin{frame}{Слайд об исследованиях}
-\bigskip
-Исследуется проблема \ldots.
-\begin{block}{Цель исследования~---}
-предложить метод \ldots.
-\end{block}
-\begin{block}{Требуется предложить}
-\justifying
-\begin{enumerate}[1)]
-\item метод \ldots,
-\item метод \ldots,
-\item метод \ldots.
-\end{enumerate}
-\end{block}
-\begin{block}{Решение}
-Для \ldots.
-\end{block}
+% 2. Мотивация, задача, метод и результаты в формате образца.
+\begingroup
+\setbeamercolor{frametitle}{fg=Topic,bg=white}
+\setbeamerfont{frametitle}{size=\LARGE}
+\begin{frame}[t]{Риманов лес при переносе между доменами}
+\hspace*{.036\textwidth}%
+\begin{minipage}[t][.763\paperheight][s]{.941\textwidth}
+ \raggedright
+ При переносе между доменами мощности источников могут меняться. От них зависит ковариация каналов, по которой модель строит прогноз.\par
+ \vfill
+ {\large\name{Задача}}\par
+ Установить, как выбор каналов влияет на чувствительность признаков и прогноза леса к изменениям сигнала.\par
+ \vfill
+ {\large\name{Риманов лес}}\par
+ Обучаем деревья на случайных наборах каналов и бутстреп-выборках доменов. Прогнозы деревьев усредняем.\par
+ \vfill
+ {\large\name{Результаты}}\par
+ \begin{enumerate}
+  \setbeamertemplate{enumerate item}{\color{Topic}\insertenumlabel)}\setlength{\itemsep}{1.4pt}
+  \item Установили, когда ковариации лежат на одной геодезической.
+  \item Описали цилиндрическую асимптоту касательных признаков.
+  \item Оценили сдвиг вероятностей классов при изменении части каналов.
+ \end{enumerate}
+\end{minipage}
+\end{frame}
+\endgroup
+
+% 3. Кадр principle используется также в one-slide.tex.
+\begin{frame}[t,label=principle]{Декодирование временного ряда римановым лесом}
+\spacings
+\vfill
+\begin{columns}[c,onlytextwidth]
+ \begin{column}{.598\textwidth}
+  \small
+  \setlength{\abovedisplayskip}{1.45pt}\setlength{\abovedisplayshortskip}{1.45pt}
+  \setlength{\belowdisplayskip}{1.45pt}\setlength{\belowdisplayshortskip}{1.45pt}
+  \par\noindent\name{\normalsize Модель данных}
+  \[
+    \bm x(t)=A\bm s(t)+\var(t),\qquad A=[\bm a_1,\ldots,\bm a_q],
+  \]
+  \[
+    \var(t)\sim\mathcal N(0,\Sigma_\varepsilon),\quad
+    \Sigma_\varepsilon\succ0,\quad\EE_t[\bm s(t)\var(t)^\top]=0.
+  \]
+  \par\vspace{1.15mm}
+  \noindent\name{\normalsize Ковариация окна}
+  \[
+    X_c=[\bm x(t)-\bar{\bm x}]_{t=1}^T,\qquad
+    R=\frac{1}{T-1}X_cX_c^\top.
+  \]
+  \par\vspace{1.15mm}
+  \noindent\name{\normalsize Касательные признаки маски $S$}
+  \[
+   R_S=(R_{ij})_{i,j\in S},\qquad M_S=(M_{ij})_{i,j\in S},
+  \]
+  \[
+   \widetilde R_S=M_S^{-1/2}R_SM_S^{-1/2},\qquad \ts(R)=\log\widetilde R_S,
+  \]
+  \[
+   x_S(R)=\vecs\ts(R).
+  \]
+  \par\vspace{1.15mm}
+  \noindent\name{\normalsize Риманов лес}
+  \[
+    f_k(R)=g_k\bigl(x_{S_k}(R)\bigr)\in\RR^L,
+  \]
+  \[
+    F(R)=\sum\nolimits_{k=1}^K w_k f_k(R),\quad
+    w_k\ge0,\quad\sum\nolimits_{k=1}^K w_k=1.
+  \]
+ \end{column}
+ \begin{column}{.398\textwidth}
+  \centering
+  \art{\linewidth}{log}\par
+  \vspace{4.7mm}
+  \art{\linewidth}{small-forest}
+ \end{column}
+\end{columns}
+\vfill
 \end{frame}
 
-%---------------------------------------------------------------------------------------------------------
-\section{Постановка задачи \ldots}
-\begin{frame}{Постановка задачи \ldots}
-Заданы
-\begin{enumerate}[1)]
-    \item признаки \ldots,
-    \item целевая переменная \ldots,
-    \item \ldots.
-\end{enumerate}
+% 4. Ссылки на публикации размещены в первом столбце.
+\begin{frame}{Опорная литература}
+\small
+\renewcommand{\arraystretch}{2.05}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l l@{}}
+ \toprule
+ \textbf{Работа} & \textbf{Предмет исследования} & \textbf{В нашей задаче}\\
+ \midrule
+ \href{https://jmlr.org/papers/v22/17-679.html}{\name{Blanchard и др., 2021}} &
+ Перенос между доменами & Риск на новом домене \\
+ \href{https://doi.org/10.1111/rssb.12228}{\name{Cannings, Samworth, 2017}} &
+ Случайные проекции & Маски каналов \\
+ \href{https://doi.org/10.1109/TIT.2019.2913874}{\name{Lim и др., 2019}} &
+ Расстояния между матрицами & Сжатие $R$ до $R_S$ \\
+ \href{https://proceedings.neurips.cc/paper_files/paper/2019/hash/d464b5ac99e74462f321c06ccacc4bff-Abstract.html}{\name{Sabbagh и др., 2019}} &
+ Мощности источников & Признаки $\ts(R)$ \\
+ \href{https://doi.org/10.1609/aaai.v34i04.5888}{\name{Levine, Feizi, 2020}} &
+ Изменение части координат & Устойчивость $F$ \\
+ \bottomrule
+\end{tabular*}
+\end{frame}
 
-\ldots
-
-\bigskip
-
-Требуется выбрать модель \ldots из множества
+% 5. Модель изменения мощностей, § 4.2.
+\begin{frame}[t]{Изменение мощности при сохранении формы сигнала}
+\spacings
+\desc{\name{Гипотеза.} Меняются только мощности источников. Форма сигналов, матрица смешивания $A$ и шум фиксированы.}
+\vfill
+\name{Исходная мощность и нормированный сигнал}
 \[
-	\mathfrak{G} = \left\{\mathbf{g}| \mathbf{g}:\mathbb{R}^{n} \to \mathbb{Y}^\prime\right\}.
+  p_{0,j}=\EE_t[s_j^2(t)]>0,\qquad
+  r_j(t)=\frac{s_j(t)}{\sqrt{p_{0,j}}},\qquad
+  \bm r(t)=(r_1(t),\ldots,r_q(t))^\top.
 \]
-Оптимизационная задача \ldots:
+\vfill
+\name{Сигнал при заданных мощностях $\pp=(p_1,\ldots,p_q)^\top\ge0$}
 \[
-	\mathbf{g} = \arg\min_{\mathbf{g} \in \mathfrak{G}} \mathcal{L}\bigr(\ldots\bigr),
+  s_j(t;\pp)=\sqrt{p_j}\,r_j(t),\qquad
+  \bm x(t;\pp)=\sum_{j=1}^q \sqrt{p_j}\,\bm a_j r_j(t)+\var(t).
 \]
-где $\mathcal{L}$~--- функция ошибки.
-
-\bigskip
-\footnotetext[1]{\textit{Lopez-Paz D., Bottou L., Scholkopf B., Vapnik V.} Unifying distillation and privileged information // ICLR, 2016.}
-\footnotetext[2]{\textit{Hinton G., Vinyals O., Dean J.} Distilling the knowledge in a neural network // NIPS, 2015.}
-\end{frame}
-
-%----------------------------------------------------------------------------------------------------------
-\section{Предложенный метод \ldots}
-\begin{frame}{Предложенный метод \ldots}
-~\\[-1mm]
-Заданы
-\begin{enumerate}[1)]
-	\item \ldots,
-	\item \ldots.
-\end{enumerate}
-
-\medskip
-Параметрические семейства:
+\vfill
+\name{Ковариация каналов}
 \[
-\setlength\abovedisplayskip{0pt}
-\mathfrak{F} = \left\{\mathbf{f}| \mathbf{f} = \text{softmax}\bigr(\mathbf{v}\bigr(\mathbf{x}\bigr)/T\bigr), \quad \mathbf{v}: \mathbb{R}^{n} \to \mathbb{R}^K \right\},
+ \Omega=\EE_t[\bm r(t)\bm r(t)^\top],\qquad
+ D(\pp)=\diag(\sqrt{p_1},\ldots,\sqrt{p_q}),
 \]
 \[
-\mathfrak{G} = \left\{\mathbf{g}| \mathbf{g} = \text{softmax}\bigr(\mathbf{z}\bigr(\mathbf{x}\bigr)/T\bigr), \quad \mathbf{z}: \mathbb{R}^n \to \mathbb{R}^K \right\},
+ R(\pp)=A D(\pp)\,\Omega\,D(\pp) A^\top+\Sigma_\varepsilon .
 \]
-где~\ldots.
+\vfill
+\end{frame}
 
-\medskip
-Функция ошибки
+% 6. Риск леса для окна из нового домена.
+\begin{frame}[t]{Критерий качества при переносе в новый домен}
+\spacings
+Окно $X$ и целевое значение $y$ имеют совместное распределение $P_d$ в домене $d$.
+Порядок каналов и пространство наблюдений общие для всех доменов.
 \[
-\setlength\abovedisplayskip{0pt}
-\begin{aligned}
-   \mathcal{L}\bigr(\mathbf{g}\bigr) = &-\sum_{i=1}^{m}\underbrace{{\sum_{k=1}^{K}y^k_i\log\mathbf{g}\bigr(\mathbf{x}_i\bigr)\bigr|_{T=1}}}_{\text{исходная функция потерь}}- \sum_{i=1}^{m}\underbrace{{\sum_{k=1}^{K}\mathbf{f}\bigr(\mathbf{x}_i\bigr)\bigr|_{T=T_0}\log\mathbf{g}\bigr(\mathbf{x}_i\bigr)\bigr|_{T=T_0}}}_{\text{слагаемое дистилляции}},
-\end{aligned}
-\setlength\belowdisplayskip{0pt}
+ (X,y)\sim P_d,\qquad X\in\RR^{h\times T},\quad y\in\mathcal Y,
+ \qquad R(X)=\frac{1}{T-1}X_cX_c^\top .
 \]
-где~\ldots.
-
-Оптимальная модель выбирается из класса,
-$\hat{\mathbf{g}} = \arg\min\limits_{\mathbf{g} \in \mathfrak{G}_{\text{cl}}} \mathcal{L}\bigr(\mathbf{g}\bigr).$
+\vfill
+\input{figs/domains}
+\vfill
+Домены $d_1,\ldots,d_n,d_*$ независимо выбраны из $\mathcal P$. Лес $F$ обучаем на первых $n$ доменах. Потерю $\ell$ вычисляем по прогнозу $F(R(X))$ и значению $y$.\par
+\vfill
+\name{Ожидаемая потеря на окне из нового домена}
+\[
+ \mathcal L(F)=
+ \EE_{d_*\sim\mathcal P}\EE_{(X,y)\sim P_{d_*}}
+ \bigl[\ell\bigl(F(R(X)),y\bigr)\bigr]\longrightarrow\min_F.
+\]
+\vfill
 \end{frame}
 
-%----------------------------------------------------------------------------------------------------------
-\section{Анализ предложенного метода \ldots}
-\begin{frame}{Анализ предложенного метода \ldots}
-\justifying
-
-На графике показана зависимость значения параметров$w_i$ в зависимости от параметра~$l_1$-регуляризации~$C$.
-\begin{figure}[h!]
-\includegraphics[width=0.45\textwidth]{../figures/log_reg_cs_exp.eps}
-\includegraphics[width=0.45\textwidth]{../figures/log_reg_cs_exp.eps}
-\end{figure}
-
-С увеличением параметра регуляризации~$C$ число ненулевых параметров~$w_i$ уменьшается.
-
+% 7. Независимый выбор маски и бутстреп доменов, § 3.3.
+\begin{frame}[t]{Случайные маски каналов и бутстреп доменов}
+\spacings
+Обучающая выборка $\mathcal D=\{(X_i,y_i,s(i))\}_{i=1}^{N}$ содержит окна из $n$ доменов.
+Окно $X_i$ принадлежит домену $d_{s(i)}$. Опору $M$ вычисляем до бутстрепа.\par
+\vfill
+\name{Равномерный выбор маски дерева $k$}
+\[
+ \mathcal S_m=\{S\subseteq\{1,\ldots,h\}:|S|=m\},\qquad
+ S_k\sim\operatorname{Unif}(\mathcal S_m).
+\]
+\vfill
+\name{Бутстреп и кратности доменов}\par
+Независимо от маски выбираем $n$ доменов с возвращением.
+\[
+ \beta_k=(\beta_{k,1},\ldots,\beta_{k,n})
+ \sim\operatorname{Mult}\!\left(n\,;\frac{1}{n},\ldots,\frac{1}{n}\right).
+\]
+\vfill
+\name{Обучение деревьев и прогноз при равных весах}\par
+Модель $g_k$ обучаем на парах $\bigl(x_{S_k}(R(X_i)),y_i\bigr)$ с кратностями $\beta_{k,s(i)}$.
+\[
+  f_k(R)=g_k\bigl(x_{S_k}(R)\bigr),\qquad F(R)=\frac{1}{K}\sum_{k=1}^K f_k(R).
+\]
+\vfill
 \end{frame}
 
-%----------------------------------------------------------------------------------------------------------
-\section{Выводы}
-\begin{frame}{Выводы}
-\justifying
-	\begin{enumerate}
-	\justifying
-	    \item Предложен \ldots.
-        \item Доказаны теоремы \ldots, 
-        \begin{itemize}
-            \item[---] \ldots,
-            \item[---] \ldots.
-        \end{itemize}
-        \item Предложен метод \ldots
-        \begin{itemize}
-            \item[---] \ldots,
-            \item[---] \ldots.
-        \end{itemize}
-        \item Предложены методы \ldots
-        \begin{itemize}
-            \item[---] \ldots,
-            \item[---] \ldots.
-        \end{itemize}
-        \item Предложена вероятностная интерпретации \ldots.
-	\end{enumerate}
+% 8. Сжатие и расстояние, § 4.1.
+\begin{frame}[t]{Риманово расстояние при выборе части каналов}
+\spacings
+\desc{Для маски $S=\{i_1,\ldots,i_m\}$ составим матрицу $E_S=[e_{i_1},\ldots,e_{i_m}]$ из столбцов $I_h$. Выберем в $R$ и общей опоре $M$ строки и столбцы с индексами из $S$.}
+\[
+ R_S=E_S^\top R E_S,\qquad M_S=E_S^\top M E_S.
+\]
+\vfill
+\name{Утверждение 1.} Пусть $M,R,R'\in\mathbb S_{++}^h$ и $C=M^{-1/2}RM^{-1/2}$.\par
+\vfill
+\name{(а)} Для $Q_S=M_S^{-1/2}E_S^\top M^{1/2}$ выполняются равенства
+\[
+  Q_SQ_S^\top=I_m,\qquad M_S^{-1/2}R_SM_S^{-1/2}=Q_SCQ_S^\top .
+\]
+Если $M$ диагональна, то $Q_S=E_S^\top$ и $Q_SCQ_S^\top=C_S$.\par
+\vfill
+\name{(б)} Для $\delta_{\mathcal R}(R,R')=\|\log(R^{-1/2}R'R^{-1/2})\|_F$ справедлива оценка
+\[
+  \delta_{\mathcal R}(R_S,R'_S)\le\delta_{\mathcal R}(R,R').
+\]
+\vfill
 \end{frame}
-%----------------------------------------------------------------------------------------------------------
 
-\end{document} 
+% 9. Теорема 1 из § 4.3. Рисунок для маски из каналов 3 и 4.
+\begin{frame}[t]{Критерий общей геодезической на маске}
+\spacings
+\name{Теорема 1.} Пусть $S$ и $p_{d+1},\ldots,p_q$ фиксированы. Непостоянное семейство $R_S(\pp)$, $p_1,\ldots,p_d\ge0$, лежит на одной геодезической $\gamma$ тогда и только тогда, когда
+\[
+ \dim\operatorname{Lin}
+ \{\bm a_{j,S},\,\bm b_{j,S}\mid 1\le j\le d,\ \bm a_{j,S}\ne0\}=1 .
+\]
+\[
+ A_S=E_S^\top A,\qquad
+ \bm a_{j,S}=E_S^\top\bm a_j,\qquad
+ \bm b_{j,S}=\sum\nolimits_{k=d+1}^q\sqrt{p_k}\,\Omega_{jk}\bm a_{k,S}.
+\]
+\vfill
+\place{\includegraphics[width=.704\linewidth]{power-surfaces.pdf}}
+\vfill
+\end{frame}
+
+% 10. Теорема 2 из § 4.5. Маска 13 из рис. 4, § 4.6.
+\begin{frame}[t]{Цилиндрическая асимптота касательных признаков}
+\spacings
+\name{Теорема 2.} Пусть $\Omega\succ0$, $M\succ0$, $A_S\ne0$.
+При $p_{\min}=\min_j p_j\to+\infty$
+\[
+ \big\|\ts(R(\pp))-\wts(\pp)\big\|_F
+  =O\!\left(\frac{\log p_{\min}}{p_{\min}}\right),\qquad
+ \wts(\pp)=\log\!\big(B_S(\pp)+P_S^\perp V_S P_S^\perp\big).
+\]
+\vfill
+\begin{columns}[c,onlytextwidth]
+ \begin{column}{.382\textwidth}
+  \small\spacings
+  \name{Вклад источников $B_S$ и шума $V_S$}
+  \[
+   M_S^{-1/2}R_S(\pp)M_S^{-1/2}=B_S(\pp)+V_S.
+  \]
+  $P_S$~--- ортогональный проектор на образ $B_S(\pp)$, $P_S^\perp=I_m-P_S$.\par
+  \vspace{3.4mm}
+  \name{Обобщённый цилиндр}
+  \[
+    \mathcal A_S=\{\wts(\pp)\mid \pp\in(0,\infty)^q\}.
+  \]
+  Его образующие параллельны $P_S$ в пространстве симметричных матриц $\mathbb S^m$.
+ \end{column}
+ \begin{column}{.603\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{asymptote-13.pdf}
+ \end{column}
+\end{columns}
+\vfill
+\end{frame}
+
+% 11. Оба следствия теоремы 2, § 4.5.
+\begin{frame}[t]{Геометрия признаков при усилении источников}
+\spacings
+\name{Следствие 1.} При $A_S\ne0$ множество $\mathcal A_S\subseteq\mathbb S^m$~--- обобщённый цилиндр с направлением $P_S$. Для любых $\pp\in(0,\infty)^q$ и $\lambda>0$
+\[
+ \wts(\lambda\pp)=\wts(\pp)+(\log\lambda)P_S,\qquad
+ \operatorname{dist}_F\!\bigl(\ts(R(\pp)),\mathcal A_S\bigr)\xrightarrow[p_{\min}\to\infty]{}0 .
+\]
+\vfill
+\name{Следствие 2.} Разложение с постоянными $U_{0,S},\ldots,U_{q,S}\in\mathbb S^m$
+\[
+ \ts(R(\pp))=U_{0,S}+\sum_{j=1}^q(\log p_j)U_{j,S}+o(1),
+ \qquad p_{\min}\to+\infty,
+\]
+верно тогда и только тогда, когда для всех $i\ne j$ с $\bm a_{i,S}\ne0$ и $\bm a_{j,S}\ne0$
+\[
+ \Omega_{ij}=0,\qquad \bm a_{i,S}^\top M_S^{-1}\bm a_{j,S}=0 .
+\]
+\vfill
+\end{frame}
+
+% 12. Специализация на классификации и теорема 3, § 4.7.
+\begin{frame}[t]{Граница сдвига вероятностей классов}
+\spacings
+Рассматриваем задачу классификации на $L\ge2$ классов.\par
+\vfill
+\name{Прогноз дерева}\par
+Дерево $k$ выдаёт вектор вероятностей классов
+\[
+ f_k(R)\in\Delta_L,\qquad
+ \Delta_L=\bigl\{z\in[0,1]^L:\ \sum\nolimits_{c=1}^L z_c=1\bigr\}.
+\]
+\vfill
+\name{Прогноз леса}
+\[
+ F(R)=\sum_{k=1}^K w_k f_k(R)
+     =\bigl(F_1(R),\ldots,F_L(R)\bigr)^\top,\qquad
+ w_k\ge0,\quad\sum_{k=1}^K w_k=1.
+\]
+\vfill
+\name{Теорема 3.} Зафиксируем обученный лес. Пусть $R,R'\in\mathbb S_{++}^h$ совпадают на каналах вне $\mathcal B\subseteq\{1,\ldots,h\}$, то есть $R_{\mathcal B^{\mathrm c}}=R'_{\mathcal B^{\mathrm c}}$.
+Тогда для любого класса $c\in\{1,\ldots,L\}$
+\[
+ \big|F_c(R')-F_c(R)\big|\le q_{\mathcal B},
+ \qquad q_{\mathcal B}=\sum_{k:\,S_k\cap\mathcal B\ne\varnothing} w_k .
+\]
+\vfill
+\end{frame}
+
+\end{document}

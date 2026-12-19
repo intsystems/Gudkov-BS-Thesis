@@ -1,0 +1,16 @@
+\place{\begin{tikzpicture}[x=1mm,y=1mm,inner sep=.5mm,text=Ink,font=\small]
+ \node[anchor=west,text=Topic] at (0,22.4) {Обучение по $n$ доменам};
+ \node[anchor=west,text=Topic] at (99,22.4) {Проверка};
+ \foreach \xx/\lab/\c/\ph in {1/d_1/Teal/2,24/d_2/Teal/3,58/d_n/Teal/6,99/d_*/Rust/7}{
+  \begin{scope}[shift={(\xx,0)}]
+   \foreach \j in {0,...,2}{
+    \draw[Line] (0,{7.5+4*\j})--(18,{7.5+4*\j});
+    \draw[\c,line width=.7pt] plot[domain=0:18,samples=57,smooth,variable=\u]
+    (\u,{7.5+4*\j+1.06*sin((41+\ph)*\u+50*\ph+73*\j)+.58*cos(93*\u+40*\j)});
+   }
+   \node at (9,2.2) {$\lab$};
+  \end{scope}}
+ \node at (50,11.3) {$\cdots$};
+ \draw[flow] (79,11.4)--(94,11.4) node[midway,above] {$F$};
+ \node[align=left,anchor=west] at (120,11.4) {Новый\\домен};
+\end{tikzpicture}}

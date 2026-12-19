@@ -1,0 +1,56 @@
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{matrix}
+% Цвета и обозначения рисунков статьи. Акценты в тексте соответствуют теме beaver.
+\definecolor{Ink}{HTML}{182F40}
+\definecolor{Teal}{HTML}{006773}
+\definecolor{Rust}{HTML}{B44222}
+\definecolor{Violet}{HTML}{594B91}
+\definecolor{Gold}{HTML}{B47626}
+\definecolor{Slate}{HTML}{506979}
+\definecolor{Line}{HTML}{D4DFE4}
+\definecolor{Sand}{HTML}{FFF0D7}
+\definecolor{Topic}{RGB}{45,45,160}
+\definecolor{Muted}{HTML}{395068}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\softmax}{softmax}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\im}{im}
+\newcommand{\vecs}{\operatorname{vec}_{\sqrt{2}}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\pp}{\bm p}
+\newcommand{\cho}{\mathcal B}
+\newcommand{\var}{\boldsymbol\varepsilon}
+\newcommand{\ts}{\Lambda^{(S)}}
+\newcommand{\wts}{\widetilde{\Lambda}^{(S)}}
+\newcommand{\name}[1]{\textcolor{Topic}{#1}}
+\newcommand{\lead}[1]{\par\noindent\textcolor{Topic}{\strut#1}\par\nobreak}
+\newcommand{\desc}[1]{\par\noindent\strut#1\par}
+\newcommand{\concl}[1]{\par\vfill\noindent\strut{\color{Topic}#1}\par\vspace{1.1mm}}
+\newcommand{\emc}[1]{\textcolor{Teal}{#1}}
+\newcommand{\warn}[1]{\textcolor{Rust}{#1}}
+\newcommand{\clr}[2]{\textcolor{#1}{#2}}
+\newcommand{\place}[1]{\hbox to\linewidth{\hfil#1\hfil}}
+\newcommand{\spanrow}[2]{\makebox[#1][l]{#2}}
+\newcommand{\spacings}{\setlength{\abovedisplayskip}{3.6pt}\setlength{\belowdisplayskip}{3.6pt}\setlength{\abovedisplayshortskip}{2.4pt}\setlength{\belowdisplayshortskip}{3.4pt}}
+
+\newcommand{\art}[2]{\resizebox{#1}{!}{\input{figs/#2}}}
+\newcommand{\CH}[1]{\{#1\}}
+\tikzset{flow/.style={Slate,-{Stealth[length=2mm,width=1.5mm]},line width=.73pt},
+        guide/.style={draw=Line,thin},axisline/.style={Slate,line width=.55pt},
+        txt/.style={font=\small,text=Ink},every picture/.style={line cap=round,line join=round}}
+% Главная подматрица с индексами #2 и #3 в матрице порядка 3.
+\newcommand{\minimask}[3]{%
+ \begin{tikzpicture}[x=3.12mm,y=-3.12mm,baseline=-.7ex]
+ \fill[Line!68] (0,-1.5) rectangle (3,1.5);
+ \foreach \r in {#2,#3}\foreach \c in {#2,#3}{\fill[#1] (\c-1,\r-2.5) rectangle ++(1,1);}
+ \draw[white,line width=.65pt](1,-1.5)--(1,1.5) (2,-1.5)--(2,1.5)
+ (0,-.5)--(3,-.5) (0,.5)--(3,.5);
+ \draw[Slate!45,line width=.26pt](0,-1.5) rectangle (3,1.5);
+ \end{tikzpicture}}
+\graphicspath{{figs/}}
+\hyphenpenalty=6000
+\exhyphenpenalty=8000
+\setlength{\emergencystretch}{1.2em}

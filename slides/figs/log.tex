@@ -1,0 +1,89 @@
+% Сечение det C=1, ортогональная проекция с sin угла возвышения 0.45.
+% Для точки (v,w,u-1) координаты в мм равны (25.2v, 11.34w+22.50432(u-1)).
+\begin{tikzpicture}[scale=1.17,x=1mm,y=1mm,text=Ink,line cap=round,line join=round,
+  font=\LARGE,every node/.style={inner sep=.55mm},
+  treehalo/.style={preaction={draw=white,line width=3.3pt}}]
+  % Сетка плоскости в тех же координатах, повёрнутая на 20 градусов.
+  \begin{scope}[x={(23.68025mm,3.87851mm)},y={(-8.61891mm,10.65611mm)}]
+    \filldraw[fill=Sand,draw=Gold!70,line width=.55pt]
+      (-1.63,-2.05)--(2.25,-2.05)--(2.25,1.39)--(-1.63,1.39)--cycle;
+    \foreach \a in {1,...,14}{
+      \draw[Gold!37,line width=.31pt] ({-1.63+3.88*\a/15},-2.05)--({-1.63+3.88*\a/15},1.39);}
+    \foreach \a in {1,...,12}{
+      \draw[Gold!37,line width=.31pt] (-1.63,{-2.05+3.44*\a/13})--(2.25,{-2.05+3.44*\a/13});}
+  \end{scope}
+  % Сечение чаши полупространствами v >= -1.22 и w <= 0.43.
+  \path[fill=Teal!6,fill opacity=.92]
+     plot[domain=-1.22:1.95323,samples=42,smooth,variable=\r]
+     ({25.2*\r},{4.8762+22.50432*(sqrt(1.1849+\r*\r)-1)})
+     arc[start angle=12.415,end angle=-34.28994,x radius=50.4mm,y radius=22.68mm]
+     -- plot[domain=1.6524:-1.22,samples=42,smooth,variable=\r]
+       ({25.2*\r},{19.43833*sqrt(1+\r*\r)-22.50432}) --cycle;
+  \foreach \j in {1,...,16}{
+    \pgfmathsetmacro{\rad}{2*\j/16}
+    \pgfmathsetmacro{\heightj}{22.50432*(sqrt(1+\rad*\rad)-1)}
+    \pgfmathsetmacro{\upper}{asin(min(1,.43/\rad))}
+    \pgfmathsetmacro{\lower}{-acos(max(-1,-1.22/\rad))}
+    \draw[Teal!36,line width=.32pt] ({25.2*\rad},\heightj)
+      arc[start angle=0,end angle=\upper,x radius=\rad*25.2mm,y radius=\rad*11.34mm];
+    \ifdim\rad pt<1.22pt
+      \draw[Teal!36,line width=.32pt] ({-25.2*\rad},\heightj)
+        arc[start angle=180,end angle={180-\upper},x radius=\rad*25.2mm,y radius=\rad*11.34mm];
+    \else
+      \ifnum\j=10
+        \draw[Teal!36,line width=.32pt]
+          plot[domain=.2722:.43,samples=6,smooth,variable=\r]
+            ({-25.2*sqrt(1.5625-\r*\r)},{\heightj+11.34*\r});
+      \fi
+    \fi
+    \draw[Teal!40,line width=.32pt] ({25.2*\rad},\heightj)
+      arc[start angle=0,end angle=\lower,x radius=\rad*25.2mm,y radius=\rad*11.34mm];}
+  \foreach \a in {-180,-168,...,168}{
+    \pgfmathsetmacro{\stoprad}{min(2,1.22/max(.1,-cos(\a)),.43/max(.1,sin(\a)))}
+    \draw[Teal!37,line width=.32pt]
+      plot[domain=0:\stoprad,samples=18,smooth,variable=\r]
+      ({25.2*\r*cos(\a)},{11.34*\r*sin(\a)+22.50432*(sqrt(1+\r*\r)-1)});}
+  \draw[Teal!73,line width=.58pt]
+    plot[domain=-1.22:1.95323,samples=42,smooth,variable=\r]
+       ({25.2*\r},{4.8762+22.50432*(sqrt(1.1849+\r*\r)-1)})
+    arc[start angle=12.415,end angle=-127.59,x radius=50.4mm,y radius=22.68mm];
+  \draw[Teal!65,line width=.5pt]
+    plot[domain=-1.5848:0.43,samples=27,smooth,variable=\r]
+       (-30.744,{11.34*\r+22.50432*(sqrt(2.4884+\r*\r)-1)});
+  \draw[Teal!40,line width=.4pt]
+    plot[domain=1.6524:-1.22,samples=42,smooth,variable=\r]
+       ({25.2*\r},{19.43833*sqrt(1+\r*\r)-22.50432});
+  % Для n=(3/5,-4/5) и q=arsinh(1.954) изображены
+  % (sinh(q)n, cosh(q)-1) и её касательный образ (q n,0).
+  \coordinate (Mtree) at (0,0);
+  \coordinate (Rtree) at (29.54448,9.16644);
+  \coordinate (Ttree) at (21.51383,-12.90830);
+  \draw[Rust,line width=1.65pt,treehalo] (Mtree)--(Ttree);
+  \draw[Teal,line width=1.9pt,treehalo]
+    plot[domain=0:1.954,samples=64,smooth,variable=\r]
+    ({15.12*\r},{-9.072*\r+22.50432*(sqrt(1+\r*\r)-1)});
+  % Стрелки вдоль касательных к дуге, по одной в каждую сторону.
+  \foreach \t/\dir in {.45/180,1.74/0} {
+    \pgfmathsetmacro{\ang}{atan((-9.072+22.50432*\t/sqrt(1+\t*\t))/15.12)+\dir}
+    \fill[Teal,shift={({15.12*\t},{-9.072*\t+22.50432*(sqrt(1+\t*\t)-1)})},rotate=\ang]
+      (0,0)--(-3.1,1.1)--(-2.4,0)--(-3.1,-1.1)--cycle;
+  }
+  \draw[Slate,dash pattern=on 2.4pt off 2pt,line width=.92pt,
+    -{Stealth[length=2.8mm,width=1.95mm]},shorten <=1.8mm,shorten >=2.35mm]
+    (Rtree) .. controls (36,0) and (31,-9) .. (Ttree);
+  \filldraw[draw=white,line width=.75pt,fill=Teal] (Rtree) circle[radius=1.48mm];
+  \filldraw[fill=Rust,draw=white,line width=.75pt] (Ttree) ++(0,1.94)
+      -- ++(1.94,-1.94) -- ++(-1.94,-1.94) -- ++(-1.94,1.94) -- cycle;
+  \filldraw[draw=Ink,line width=.83pt,fill=white] (Mtree) ++(-1.05,-1.05) rectangle ++(2.1,2.1);
+  % Концы дуги и длина в координатах после отбеливания.
+  \begin{scope}[text=black,every node/.style={inner sep=.65mm,text=black}]
+    \draw[black!80,line width=.78pt] (28.8,10.5)--(24.4,26)--(20.8,26);
+    \node[anchor=east] at (20.8,26) {$\widetilde R_S$};
+    \draw[black!80,line width=.78pt] (15.12,.25)--(5.5,21.5)--(1.7,21.5);
+    \node[anchor=east] at (1.7,21.5) {$\delta_{\mathcal R}(I_m,\widetilde R_S)$};
+    \draw[black!80,line width=.78pt] (-1.6,-.6)--(-15,-31)--(-19,-31);
+    \node[anchor=east] at (-19,-31) {$I_m$};
+    \draw[black!80,line width=.78pt] (22,-15.1)--(25,-25)--(29,-25);
+    \node[anchor=west] at (29,-25) {$\Lambda^{(S)}(R)$};
+  \end{scope}
+\end{tikzpicture}%
